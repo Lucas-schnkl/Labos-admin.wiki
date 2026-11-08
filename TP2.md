@@ -16,3 +16,7 @@ We created all the linux bridges on both proxmox. To put MTU = 9000 on the san b
 To join the cluster with the seconde proxmox machine, we had to change its hostname to 'hyps12601' because the first one was aleady named 'hyps2601' and there can't be the same name multiple times in the cluster
 <img width="793" height="268" alt="image" src="https://github.com/user-attachments/assets/5b78cfd2-ee27-4c9e-af63-7767a2efeeea" />
 
+# Configuring the SAN
+
+<img width="449" height="175" alt="image" src="https://github.com/user-attachments/assets/137eb6f0-70a8-4f90-bf8c-7fa1fb11d105" />
+<img width="458" height="323" alt="image" src="https://github.com/user-attachments/assets/726bd99f-cbf7-4ffe-853a-0385024592cd" />
