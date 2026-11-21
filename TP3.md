@@ -16,5 +16,6 @@ Creation of the iso storage in the datacenter :
 Installation of the ISOs : 
 
 <img width="959" height="433" alt="image" src="https://github.com/user-attachments/assets/213a7c39-a302-4d7e-a7a7-1e6f6c3fc101" />
-<img width="602" height="427" alt="image" src="https://github.com/user-attachments/assets/8385a55c-2b5c-4441-915b-822d4afdabcb" />
+<img width="574" height="426" alt="image" src="https://github.com/user-attachments/assets/21c39750-b287-4847-a4a6-260fc421a241" />
+
 
