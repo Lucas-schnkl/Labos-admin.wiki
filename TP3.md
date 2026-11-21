@@ -9,6 +9,8 @@ We delete the ZFS storage :
 
 <img width="959" height="317" alt="image" src="https://github.com/user-attachments/assets/076c887f-3965-4146-a319-c40ae9211557" />
 
+# Installation of Windows
+
 Creation of the iso storage in the datacenter : 
 
 <img width="1081" height="507" alt="image" src="https://github.com/user-attachments/assets/7220b194-44f0-4243-bed1-a20880975fd4" />
