@@ -21,3 +21,9 @@ Installation of the ISOs :
 <img width="574" height="426" alt="image" src="https://github.com/user-attachments/assets/21c39750-b287-4847-a4a6-260fc421a241" />
 
 
+We put the same password as usual for the administrator on the first windows machine and added '123' at the end
+
+<img width="697" height="518" alt="image" src="https://github.com/user-attachments/assets/2271b55f-a509-488b-8c49-6738b7c25b89" />
+
+<img width="370" height="422" alt="image" src="https://github.com/user-attachments/assets/ec50d6fe-4955-41e0-a32c-0ddafc313bbe" />
+
