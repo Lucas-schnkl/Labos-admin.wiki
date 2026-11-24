@@ -27,3 +27,16 @@ We put the same password as usual for the administrator on the first windows mac
 
 <img width="370" height="422" alt="image" src="https://github.com/user-attachments/assets/ec50d6fe-4955-41e0-a32c-0ddafc313bbe" />
 
+<img width="896" height="623" alt="image" src="https://github.com/user-attachments/assets/c1a3f92b-f7e7-4082-b1ab-c2abe5fd7c75" />
+<img width="866" height="552" alt="image" src="https://github.com/user-attachments/assets/57a14a4a-56b7-4d11-a0c2-c25e9b92cf39" />
+
+<img width="903" height="613" alt="image" src="https://github.com/user-attachments/assets/71cc21ce-55bc-4da5-9e96-c8888b64580c" />
+
+Final configuration : 
+<img width="1237" height="491" alt="image" src="https://github.com/user-attachments/assets/426192da-ebdb-4ffa-9a28-b75b204c6cee" />
+
+The tests after the command `dcdiag` and `dcdiag /test:DNS` seem to be passed
+<img width="896" height="720" alt="image" src="https://github.com/user-attachments/assets/98e1f7ab-fccb-4db8-9a95-6cbcab139393" />
+<img width="1181" height="682" alt="image" src="https://github.com/user-attachments/assets/0cd88ff2-01da-4f57-a013-224a0421cdb6" />
+
+
