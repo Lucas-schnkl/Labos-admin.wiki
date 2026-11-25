@@ -23,8 +23,6 @@ Installation of the ISOs :
 
 We put the same password as usual for the administrator on the first windows machine and added '123' at the end
 
-<img width="697" height="518" alt="image" src="https://github.com/user-attachments/assets/2271b55f-a509-488b-8c49-6738b7c25b89" />
-
 The ip address of the domain controller is 10.26.0.10 
 
 <img width="896" height="623" alt="image" src="https://github.com/user-attachments/assets/c1a3f92b-f7e7-4082-b1ab-c2abe5fd7c75" />
