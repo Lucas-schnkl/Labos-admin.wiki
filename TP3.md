@@ -39,4 +39,7 @@ The tests after the command `dcdiag` and `dcdiag /test:DNS` seem to be passed
 <img width="896" height="720" alt="image" src="https://github.com/user-attachments/assets/98e1f7ab-fccb-4db8-9a95-6cbcab139393" />
 <img width="1181" height="682" alt="image" src="https://github.com/user-attachments/assets/0cd88ff2-01da-4f57-a013-224a0421cdb6" />
 
+The dhcp pool :  
+<img width="660" height="206" alt="image" src="https://github.com/user-attachments/assets/d759b79b-614a-4722-9fd8-b231f18baab9" />
 
+<img width="455" height="176" alt="image" src="https://github.com/user-attachments/assets/f4558c3c-1c72-4754-9346-69be98c0df25" />
