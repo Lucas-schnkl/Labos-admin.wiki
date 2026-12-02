@@ -24,6 +24,21 @@ Installation of the ISOs :
 
 ```Rename-Computer -NewName "DC1" -Restart```
 
+We put the same password as usual for the administrator on the first windows machine and added '123' at the end
+
+The ip address of the domain controller is 10.26.0.10 
+
+<img width="896" height="623" alt="image" src="https://github.com/user-attachments/assets/c1a3f92b-f7e7-4082-b1ab-c2abe5fd7c75" />
+<img width="866" height="552" alt="image" src="https://github.com/user-attachments/assets/57a14a4a-56b7-4d11-a0c2-c25e9b92cf39" />
+
+<img width="903" height="613" alt="image" src="https://github.com/user-attachments/assets/71cc21ce-55bc-4da5-9e96-c8888b64580c" />
+
+The tests after the command `dcdiag` and `dcdiag /test:DNS` seem to be passed
+<img width="896" height="720" alt="image" src="https://github.com/user-attachments/assets/98e1f7ab-fccb-4db8-9a95-6cbcab139393" />
+<img width="1181" height="682" alt="image" src="https://github.com/user-attachments/assets/0cd88ff2-01da-4f57-a013-224a0421cdb6" />
+
+# DHCP Configuration
+
 ```
 #Authorize DHCP server in Active Directory
 Add-DhcpServerInDC -DnsName "DC-LAB01.grp2_hyps1.lab" -IPAddress 10.2.0.10
@@ -46,25 +61,13 @@ Set-DhcpServerv4OptionValue -ScopeId 10.26.0.0 `
 Get-DhcpServerv4Scope
 Get-DhcpServerv4OptionValue -ScopeId 10.26.0.0
 ```
-
-We put the same password as usual for the administrator on the first windows machine and added '123' at the end
-
-The ip address of the domain controller is 10.26.0.10 
-
-<img width="896" height="623" alt="image" src="https://github.com/user-attachments/assets/c1a3f92b-f7e7-4082-b1ab-c2abe5fd7c75" />
-<img width="866" height="552" alt="image" src="https://github.com/user-attachments/assets/57a14a4a-56b7-4d11-a0c2-c25e9b92cf39" />
-
-<img width="903" height="613" alt="image" src="https://github.com/user-attachments/assets/71cc21ce-55bc-4da5-9e96-c8888b64580c" />
-
-Final configuration : 
-<img width="1237" height="491" alt="image" src="https://github.com/user-attachments/assets/426192da-ebdb-4ffa-9a28-b75b204c6cee" />
-
-The tests after the command `dcdiag` and `dcdiag /test:DNS` seem to be passed
-<img width="896" height="720" alt="image" src="https://github.com/user-attachments/assets/98e1f7ab-fccb-4db8-9a95-6cbcab139393" />
-<img width="1181" height="682" alt="image" src="https://github.com/user-attachments/assets/0cd88ff2-01da-4f57-a013-224a0421cdb6" />
-
 The dhcp pool :  
 <img width="663" height="97" alt="image" src="https://github.com/user-attachments/assets/d95c99c6-bb4f-4e69-8b3e-c852a91f8795" />
+
+Final configuration (the IP address is 10.26.0.10 not 10.2.0.10) : 
+<img width="1237" height="491" alt="image" src="https://github.com/user-attachments/assets/426192da-ebdb-4ffa-9a28-b75b204c6cee" />
+
+# Active Directory Structure 
 
 ```
 #Create Users OU
@@ -112,15 +115,14 @@ Get-ADUser -Identity "KylianLucas" -Properties MemberOf | Select-Object Name, Me
 
 <img width="455" height="176" alt="image" src="https://github.com/user-attachments/assets/f4558c3c-1c72-4754-9346-69be98c0df25" />
 
-The dhcp services of the first vm work, the second got his ip through theses services :
-<img width="736" height="308" alt="image" src="https://github.com/user-attachments/assets/74f979c1-3fcc-4af3-8654-f7db378fd51a" />
-
-<img width="1297" height="212" alt="image" src="https://github.com/user-attachments/assets/4af01025-f88c-460a-8283-5ddee73fd313" />
-
-
 # Client configuration and domain join
 
+Do these commands on the client windows server to join the domain of the first windows server :
+
 `Rename-Computer -NewName "Client-labo"`
+
+The dhcp services of the first vm work, the second got his ip through theses services :
+<img width="736" height="308" alt="image" src="https://github.com/user-attachments/assets/74f979c1-3fcc-4af3-8654-f7db378fd51a" />
 
 ## DNS Configuration 
 
@@ -156,3 +158,8 @@ Test-NetConnection -ComputerName 10.26.0.10 -Port 389
 ```
 Add-Computer -DomainName "labo-admin.lab" -Credential (Get-Credential) -Restart
 ```
+
+# Group Policy Configuration
+
+<img width="1297" height="212" alt="image" src="https://github.com/user-attachments/assets/4af01025-f88c-460a-8283-5ddee73fd313" />
+
