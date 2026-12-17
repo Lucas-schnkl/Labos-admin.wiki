@@ -11,7 +11,7 @@ We first created a new debian vm and added it to Hyps2601
 | ------------- | ------------- |
 | IP address  | 10.26.0.55  |
 |  DNS | 10.26.0.254 |
-|  Gateway | 10.2.0.254 |
+|  Gateway | 10.26.0.254 |
 |  Network | vmNet, vlan tag 260 |
 
 
