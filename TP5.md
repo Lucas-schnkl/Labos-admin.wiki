@@ -4,9 +4,9 @@ Date : 21/11/26
 
 # LibreNMS-server deployement
 
-## Debian Installation
-We first created a new debian vm and added it to Hyps2601
-<img width="938" height="512" alt="image" src="https://github.com/user-attachments/assets/1f4f4744-5b44-4445-8a08-fc21dcad237e" />
+## Proxmox container setup
+We first created a container in proxmox in Hyps2601 node
+
 | Parameter  | Value|
 | ------------- | ------------- |
 | IP address  | 10.26.0.55  |
