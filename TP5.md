@@ -1,5 +1,5 @@
 Authors : Lucas Schenkel and Kylian Mostin-Vanderplanck  
-Use of AI : no  
+Use of AI : gemini to correct spelling mistakes  
 Date : 21/11/26  
 
 # 1. LibreNMS-server deployement
