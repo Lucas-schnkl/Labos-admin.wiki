@@ -125,15 +125,44 @@ In the LibreNMS web UI (`http://10.26.0.55:8000`), navigate to **Devices > Add D
 | **Crypto Password / Algorithm** | `KylianLucas` / `AES` |
  
 ---
- 
-## 5. Remaining Tasks
- 
-- [ ] Make the return route (`10.26.0.0/24 via 172.31.80.226`) persistent on both Proxmox nodes if needed after reboot.
-- [ ] **Wireshark captures & analysis**
-  - [ ] Capture and compare SNMPv2c (plain text community string) vs. SNMPv3 (`authPriv` encrypted payload).
-  - [ ] Capture and analyze SNMP traps (UDP port `162`).
-- [ ] **Personal SNMP theoretical synthesis**
-  - [ ] Write the conceptual summary (versions, OID/MIB, architecture, security, traps).
 
- 
+## 5. Wireshark
+### snmpv3  
+<img width="1268" height="245" alt="image" src="https://github.com/user-attachments/assets/d93ee7f3-a914-4d14-926a-e4c024ad3f53" />
+<img width="955" height="708" alt="image" src="https://github.com/user-attachments/assets/81920295-7206-47ec-8827-84e406aa6fa3" />  
 
+### snmpv2  
+<img width="1167" height="202" alt="image" src="https://github.com/user-attachments/assets/149cfbc6-6729-402e-b5bb-7f3a75a446c8" />
+<img width="730" height="520" alt="image" src="https://github.com/user-attachments/assets/9fc78674-fd02-4d6a-bacf-e3adea27df8a" />
+
+We can see in the SNMPv2c screenshots that the exchanges are readable : community, asked OIDs and the answer from the system (1.3.6.1.2.1.1.1.0) travel through the network without protection.
+
+In the SNMPv3 screenshots, it is not readable, instead we can only see 'encryptedPDU: privKey Unknown'. This proves that the packets are encrypted and that nothing can be read on the network.
+
+## 6. SNMP Synthesis
+
+### MIB
+MIB (Management Information Base) is a database that defines the structure of network equipment information (variable definitions, types, and descriptions).
+
+AnOID (Object Identifier) is the unique address of a variable in the MIB, written as a sequence of numbers separated by dots:
+* `1.3.6.1.2.1.1.1.0` → `sysDescr` (system description)
+* `1.3.6.1.2.1.1.3.0` → `sysUpTime` (uptime)
+
+The monitoring server (LibreNMS) stores MIBs to translate OIDs into human-readable names.
+
+### Authentication & Packet Capture Analysis
+In SNMPv1/v2c, there is no real authentication: the only mechanism is the community string, shared between manager and agent and transmitted in clear text with every request.
+* SNMPv2c capture: The `get-request` and `get-response` frames expose everything in plain text—including the community string, requested OIDs (`1.3.6.1.2.1.1.1.0`), and the returned system value.
+
+In SNMPv3, security is enforced through USM (`authPriv`):
+* SNMPv3 capture: After an initial discovery exchange (`report 1.3.6.1.6.3.15.1.1.4.0`), all subsequent frames appear as `encryptedPDU: privKey Unknown`. This confirms that traffic is fully encrypted and neither credentials nor monitored data can be read on the network.
+
+### SNMPv3 Benefits
+| Improvement | Description |
+| :--- | :--- |
+| Authentication | Named users with hashed passwords |
+| Integrity | Signed requests to protect against MITM attacks |
+| Encryption | Encrypted payload (`encryptedPDU`), unreadable if intercepted |
+
+### Traps
+An SNMP Trap is an asynchronous notification sent by the agent to the manager when an event occurs (interface down, critical error, etc.). Unlike polling, the agent initiates the communication (UDP port `162`) for instant alerting.
